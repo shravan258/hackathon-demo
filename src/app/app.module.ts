@@ -1,19 +1,20 @@
-// app.module.ts (For Angular 16 compatibility)
+// app.module.ts (For Angular 17 compatibility)
 
-import { NgModule } from '@angular/core';
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms'; // Needed for forms/inputs
-import { NgChartsModule } from 'ng2-charts';
+import { BaseChartDirective } from 'ng2-charts'; // Changed from NgChartsModule as per migration guide
 
-import { MatLegacyButtonModule } from '@angular/material/legacy-button';
-import { MatLegacyCardModule } from '@angular/material/legacy-card';
-import { MatLegacyCheckboxModule } from '@angular/material/legacy-checkbox';
-import { MatLegacyInputModule } from '@angular/material/legacy-input';
-import { MatLegacyProgressSpinnerModule } from '@angular/material/legacy-progress-spinner';
+// Replaced Angular Material legacy modules with their modern counterparts
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { HttpClientModule } from '@angular/common/http';
-import { MatLegacyChipsModule } from '@angular/material/legacy-chips';
-import { MatLegacyTabsModule } from '@angular/material/legacy-tabs';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatTabsModule } from '@angular/material/tabs';
 import { CarouselModule } from 'ngx-bootstrap/carousel';
 
 import { AppComponent } from './app.component';
@@ -27,17 +28,18 @@ import { AppComponent } from './app.component';
     BrowserAnimationsModule,
     FormsModule,
     HttpClientModule,
-    MatLegacyButtonModule,
-    MatLegacyCardModule,
-    MatLegacyCheckboxModule,
-    MatLegacyInputModule,
-    MatLegacyProgressSpinnerModule,
-    MatLegacyChipsModule,
-    MatLegacyTabsModule,
-    NgChartsModule,
+    MatButtonModule, // Replaced MatLegacyButtonModule
+    MatCardModule, // Replaced MatLegacyCardModule
+    MatCheckboxModule, // Replaced MatLegacyCheckboxModule
+    MatInputModule, // Replaced MatLegacyInputModule
+    MatProgressSpinnerModule, // Replaced MatLegacyProgressSpinnerModule
+    MatChipsModule, // Replaced MatLegacyChipsModule
+    MatTabsModule, // Replaced MatLegacyTabsModule
+    BaseChartDirective, // Replaced NgChartsModule
     CarouselModule
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA] // Added CUSTOM_ELEMENTS_SCHEMA as per migration guide
 })
 export class AppModule { }
